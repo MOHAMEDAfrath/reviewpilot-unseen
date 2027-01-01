@@ -3,8 +3,8 @@
 A test for [ReviewPilot](https://github.com/MOHAMEDAfrath/reviewpilot-app), a GitHub App that reviews C#
 pull requests: how useful are its comments on real code that was never used to build or tune it?
 
-Each pull request replays **one real commit** from an open-source app. Only the C# source files of
-that commit are here, so the code doesn't build on its own.
+In rounds 1 and 2, each pull request replays **one real commit** from an open-source app. In round 3, it
+adds up to 20 whole files from one. Only C# source files are here, so the code doesn't build on its own.
 
 ## How the code was chosen
 
@@ -20,12 +20,27 @@ The rules were set before running ReviewPilot on any of it:
 
 Round 2 uses the same rules and continues in the same list where round 1 stopped.
 
+**Round 3** has one question: how does ReviewPilot do on database code it has never seen? So its rules are
+different. They were also written before the search:
+
+1. Public C# apps with an MIT, Apache or BSD licence, 1 to 300 stars, updated since January 2025.
+   No libraries, templates, tutorials, developer tools or apps that are insecure on purpose.
+2. Four that use SQL Server directly, two with Dapper, two with SQLite, MySQL or PostgreSQL, and two with
+   only Entity Framework. The first that fit in the search results, at most one per author.
+3. At most 20 C# files from each, data access first. No tests, migrations or generated code.
+4. ReviewPilot stays at version `97fb83d` until all ten are reviewed, and every result is kept.
+
+One limit was known before the round: ReviewPilot doesn't know the SQLite and MySQL command types, so it
+can miss problems there.
+
 ## Results
 
 | | New lines | Comments | Useful | False alarms |
 |---|---|---|---|---|
 | Round 1 | about 1,850 | 4 | 1 | 3 |
 | Round 2 | about 1,350 | 1 | 0 | 1 |
+
+Round 3 has no results yet.
 
 **Round 1.** The useful comment was about throwing `NullReferenceException` by hand (CA2201). The false
 alarms had two causes: tasks that were awaited with `Task.WhenAll` before the object was disposed
@@ -46,8 +61,8 @@ false alarms than about how many bugs ReviewPilot finds. Claude also helped to j
 
 ## Where the code comes from
 
-All of it belongs to its authors and is used under the MIT licence. Each folder has the project's own
-licence file.
+All of it belongs to its authors and is used under the MIT licence, or Apache 2.0 where the table says so.
+Each folder has the project's own licence file.
 
 **Round 1**
 
@@ -78,6 +93,21 @@ licence file.
 | `octopus-solix-controller` | [Yokomoko/octopus-solix-controller](https://github.com/Yokomoko/octopus-solix-controller) | [`40a5720`](https://github.com/Yokomoko/octopus-solix-controller/commit/40a5720df5bd65efc298e362f3d8f0ba8be81095) |
 | `autograt` | [organizedcanoe/autograt](https://github.com/organizedcanoe/autograt) | [`41bf666`](https://github.com/organizedcanoe/autograt/commit/41bf666971d705714c7eed7cbfaafb45290f2ef8) |
 | `osuBasil` | [thnhmai06/osuBasil](https://github.com/thnhmai06/osuBasil) | [`917d43f`](https://github.com/thnhmai06/osuBasil/commit/917d43fe43c0d7f34b06d241ebed5a4641cc5159) |
+
+**Round 3**
+
+| Folder | Project | Version | Licence |
+|---|---|---|---|
+| `ledgerline` | [AndriiMieshkov/ledgerline](https://github.com/AndriiMieshkov/ledgerline) | [`e4ca97c`](https://github.com/AndriiMieshkov/ledgerline/commit/e4ca97c94a3f91b1d583287d7690154c9617c668) | MIT |
+| `infinitegpu` | [Scalerize/InfiniteGpu](https://github.com/Scalerize/InfiniteGpu) | [`762f114`](https://github.com/Scalerize/InfiniteGpu/commit/762f114579dff4003e2802389dd878fa19f7f32f) | MIT |
+| `programx-webapi` | [ProgramX-NPledger/ProgramX-WebApi](https://github.com/ProgramX-NPledger/ProgramX-WebApi) | [`f3fddf5`](https://github.com/ProgramX-NPledger/ProgramX-WebApi/commit/f3fddf5a000c0f21f1a093d483c1f074ffe06539) | MIT |
+| `datarelay` | [Neolympia/DataRelay](https://github.com/Neolympia/DataRelay) | [`7e5cdbc`](https://github.com/Neolympia/DataRelay/commit/7e5cdbcfdc7d7bb9d4ae1bee4d6d7d7c442e600c) | Apache 2.0 |
+| `stockmarketsimulator` | [HilthonTT/StockMarketSimulator](https://github.com/HilthonTT/StockMarketSimulator) | [`32cb8c3`](https://github.com/HilthonTT/StockMarketSimulator/commit/32cb8c3127b917d2e457787f1bbe0cd21f431327) | MIT |
+| `lotteryapp` | [bgard68/LotteryApp](https://github.com/bgard68/LotteryApp) | [`a5bc2e0`](https://github.com/bgard68/LotteryApp/commit/a5bc2e0652e3b3fb45bd3f7b209a18a1442aa791) | MIT |
+| `panificadora` | [LMicah/Panificadora](https://github.com/LMicah/Panificadora) | [`564e18e`](https://github.com/LMicah/Panificadora/commit/564e18e4fa56f5e1ba1ca1e804cd68926363077d) | Apache 2.0 |
+| `study-os` | [SavasYt01/Study-OS](https://github.com/SavasYt01/Study-OS) | [`d25ee35`](https://github.com/SavasYt01/Study-OS/commit/d25ee351c17874cf0cb46109d66225f5d3b969c1) | MIT |
+| `flowtr` | [mduu/Flowtr](https://github.com/mduu/Flowtr) | [`5f88398`](https://github.com/mduu/Flowtr/commit/5f88398c210db30eb1df1537d8ac79d4fcbcbf85) | MIT |
+| `ticketautomation` | [ahmetcoder55/TicketAutomation](https://github.com/ahmetcoder55/TicketAutomation) | [`f6bfd7a`](https://github.com/ahmetcoder55/TicketAutomation/commit/f6bfd7ad4bc702d4435c6b0d4e1c05f063f094f7) | MIT |
 
 The comments are written by a tool and can be wrong. They test ReviewPilot, and say nothing about the
 quality of these projects.
