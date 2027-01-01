@@ -3,7 +3,7 @@
 A test for [ReviewPilot](https://github.com/MOHAMEDAfrath/reviewpilot-app), a GitHub App that reviews C#
 pull requests: how useful are its comments on real code that was never used to build or tune it?
 
-Each open pull request replays **one real commit** from an open-source app. Only the C# source files of
+Each pull request replays **one real commit** from an open-source app. Only the C# source files of
 that commit are here, so the code doesn't build on its own.
 
 ## How the code was chosen
@@ -22,10 +22,27 @@ Round 2 uses the same rules and continues in the same list where round 1 stopped
 
 ## Results
 
-**Round 1:** 10 pull requests, about 1,850 new lines, 4 comments: 1 useful and 3 false alarms. The false
-alarms had two causes, and both were fixed before round 2. That is why round 2 needs new code.
+| | New lines | Comments | Useful | False alarms |
+|---|---|---|---|---|
+| Round 1 | about 1,850 | 4 | 1 | 3 |
+| Round 2 | about 1,350 | 1 | 0 | 1 |
 
-**Round 2:** not finished yet.
+**Round 1.** The useful comment was about throwing `NullReferenceException` by hand (CA2201). The false
+alarms had two causes: tasks that were awaited with `Task.WhenAll` before the object was disposed
+(CA2025, twice), and a client from `IHttpClientFactory`, which doesn't have to be disposed (CA2000).
+Both were fixed before round 2, and that is why round 2 needed new code. The round 1 pull requests are
+no longer online.
+
+**Round 2.** The false alarm was an empty `catch (OperationCanceledException)` after the code had
+cancelled the work itself (RP0001). It was fixed after the round. The reviews are in the
+[pull requests](https://github.com/MOHAMEDAfrath/reviewpilot-unseen/pulls).
+
+**What it missed.** Before round 2, Claude (an AI assistant) read the changes and wrote down every problem
+it saw. There were three, all small: two logic mistakes and a comment in the wrong place. ReviewPilot found none
+of them, because it looks for known mistake patterns and not for logic bugs.
+
+The sample is small, and the authors had already accepted this code, so these numbers say more about
+false alarms than about how many bugs ReviewPilot finds. Claude also helped to judge the comments.
 
 ## Where the code comes from
 
