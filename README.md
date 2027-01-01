@@ -16,12 +16,23 @@ The rules were set before running ReviewPilot on any of it:
 3. From each one, the newest commit that adds 80 to 400 lines of C# in 1 to 10 files, without tests,
    migrations and generated code. Projects without one in their newest 60 commits were skipped.
 4. The first 10 that matched. Nothing is swapped afterwards, and ReviewPilot isn't changed until the
-   test is finished.
+   round is finished.
+
+Round 2 uses the same rules and continues in the same list where round 1 stopped.
+
+## Results
+
+**Round 1:** 10 pull requests, about 1,850 new lines, 4 comments: 1 useful and 3 false alarms. The false
+alarms had two causes, and both were fixed before round 2. That is why round 2 needs new code.
+
+**Round 2:** not finished yet.
 
 ## Where the code comes from
 
 All of it belongs to its authors and is used under the MIT licence. Each folder has the project's own
 licence file.
+
+**Round 1**
 
 | Folder | Project | Commit |
 |---|---|---|
@@ -35,6 +46,21 @@ licence file.
 | `goldfinch.me` | [liamgold/goldfinch.me](https://github.com/liamgold/goldfinch.me) | [`b3c7ae4`](https://github.com/liamgold/goldfinch.me/commit/b3c7ae4f088641d4d2b2778148d2ba664a2f65c9) |
 | `MyPersonalGit` | [chrisdfennell/MyPersonalGit](https://github.com/chrisdfennell/MyPersonalGit) | [`96a96d2`](https://github.com/chrisdfennell/MyPersonalGit/commit/96a96d27e189517d1c57d7d5461e9947d2e45081) |
 | `TO-DO-App-Web-API` | [ArGul-0/TO-DO-App-Web-API](https://github.com/ArGul-0/TO-DO-App-Web-API) | [`351dc40`](https://github.com/ArGul-0/TO-DO-App-Web-API/commit/351dc408f59afa6481d5a2a28d896d911cf81b8d) |
+
+**Round 2**
+
+| Folder | Project | Commit |
+|---|---|---|
+| `SharpPress` | [SharpPress/SharpPress](https://github.com/SharpPress/SharpPress) | [`e944019`](https://github.com/SharpPress/SharpPress/commit/e9440198f6cacaf4d86270647a036c7e412f60aa) |
+| `AD-Passreset-Portal` | [phibu/AD-Passreset-Portal](https://github.com/phibu/AD-Passreset-Portal) | [`49e6281`](https://github.com/phibu/AD-Passreset-Portal/commit/49e628149bb38ea564108133132078bbb1cf9ff3) |
+| `tuesday-com` | [djgene01/tuesday-com](https://github.com/djgene01/tuesday-com) | [`563eaf7`](https://github.com/djgene01/tuesday-com/commit/563eaf716f3e3d7fdf5f9ae6fe91c3559fce94b4) |
+| `Subscribely` | [rianfuzinelli/Subscribely](https://github.com/rianfuzinelli/Subscribely) | [`3530416`](https://github.com/rianfuzinelli/Subscribely/commit/353041675715f7092647fb3b602c16e091a77d0a) |
+| `Flare.Net` | [aminparsa18/Flare.Net](https://github.com/aminparsa18/Flare.Net) | [`41a3679`](https://github.com/aminparsa18/Flare.Net/commit/41a3679046267ab1550db6551225d24cd963da85) |
+| `localdms` | [cbries/localdms](https://github.com/cbries/localdms) | [`dd2e9c1`](https://github.com/cbries/localdms/commit/dd2e9c1e85e91554d7264bcb113a188b5161602a) |
+| `TBT5Star` | [lucduguaysita/TBT5Star](https://github.com/lucduguaysita/TBT5Star) | [`ade24ef`](https://github.com/lucduguaysita/TBT5Star/commit/ade24efc31f2a66933482d3094716d026dfb5369) |
+| `octopus-solix-controller` | [Yokomoko/octopus-solix-controller](https://github.com/Yokomoko/octopus-solix-controller) | [`40a5720`](https://github.com/Yokomoko/octopus-solix-controller/commit/40a5720df5bd65efc298e362f3d8f0ba8be81095) |
+| `autograt` | [organizedcanoe/autograt](https://github.com/organizedcanoe/autograt) | [`41bf666`](https://github.com/organizedcanoe/autograt/commit/41bf666971d705714c7eed7cbfaafb45290f2ef8) |
+| `osuBasil` | [thnhmai06/osuBasil](https://github.com/thnhmai06/osuBasil) | [`917d43f`](https://github.com/thnhmai06/osuBasil/commit/917d43fe43c0d7f34b06d241ebed5a4641cc5159) |
 
 The comments are written by a tool and can be wrong. They test ReviewPilot, and say nothing about the
 quality of these projects.
