@@ -35,12 +35,11 @@ can miss problems there.
 
 ## Results
 
-| | New lines | Comments | Useful | False alarms |
-|---|---|---|---|---|
-| Round 1 | about 1,850 | 4 | 1 | 3 |
-| Round 2 | about 1,350 | 1 | 0 | 1 |
-
-Round 3 has no results yet.
+| | New lines | Comments | Useful | Debatable | False alarms |
+|---|---|---|---|---|---|
+| Round 1 | about 1,850 | 4 | 1 | 0 | 3 |
+| Round 2 | about 1,350 | 1 | 0 | 0 | 1 |
+| Round 3 | about 17,650 | 17 | 7 | 3 | 7 |
 
 **Round 1.** The useful comment was about throwing `NullReferenceException` by hand (CA2201). The false
 alarms had two causes: tasks that were awaited with `Task.WhenAll` before the object was disposed
@@ -49,14 +48,32 @@ Both were fixed before round 2, and that is why round 2 needed new code. The rou
 no longer online.
 
 **Round 2.** The false alarm was an empty `catch (OperationCanceledException)` after the code had
-cancelled the work itself (RP0001). It was fixed after the round. The reviews are in the
+cancelled the work itself (RP0001). It was fixed after the round. The round 2 pull requests are no longer
+online either.
+
+**Round 3.** One useful comment was serious: a database login written in the code (RP0003). The other six
+were small: blocking calls in async methods (CA1849) and a slow `Count() > 0` (CA1827). Six of the seven
+false alarms were empty `catch` blocks (RP0001) that were harmless or had a backup plan right after them.
+The seventh was about `app.Run()` at the end of `Program.cs` (CA1849). The debatable ones were errors
+ignored while deleting a user's file. Five of the ten projects got no comments. The reviews are in the
 [pull requests](https://github.com/MOHAMEDAfrath/reviewpilot-unseen/pulls).
+
+There were no false alarms about SQL. But nobody saw a real SQL injection in this code either, so the round
+doesn't show that ReviewPilot would find one.
+
+After the round, RP0001 was changed to accept a named exception with a backup plan after the `catch`. On the
+same code, that removes two of the false alarms. The table keeps the original numbers.
 
 **What it missed.** Before round 2, Claude (an AI assistant) read the changes and wrote down every problem
 it saw. There were three, all small: two logic mistakes and a comment in the wrong place. ReviewPilot found none
 of them, because it looks for known mistake patterns and not for logic bugs.
 
-The sample is small, and the authors had already accepted this code, so these numbers say more about
+Claude did the same before round 3 and listed 13 problems. **ReviewPilot found one of them**, the login in the
+code. It had a rule for only one other: two objects that are never disposed, which the author had left that way
+on purpose. The rest were mostly logic, design and security mistakes that it has no rules for. Claude didn't
+read every line, so there may be more.
+
+The samples are small, and the authors had already accepted this code, so these numbers say more about
 false alarms than about how many bugs ReviewPilot finds. Claude also helped to judge the comments.
 
 ## Where the code comes from
